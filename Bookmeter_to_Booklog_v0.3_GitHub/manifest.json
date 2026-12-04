@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "読書メーター → ブクログ CSV",
+  "version": "0.3.0",
+  "description": "自分の読書記録をバックアップし、ブクログ用CSVに変換する試作版。",
+  "host_permissions": [
+    "https://bookmeter.com/*"
+  ],
+  "action": {
+    "default_title": "読書メーター → ブクログ"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://bookmeter.com/users/*/reviews*"
+      ],
+      "js": [
+        "reviews.js",
+        "capture.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
